@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Jeisson ❤️</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #c9184a, #ff4d6d);
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      max-width: 380px;
+      width: 90%;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1, h2 {
+      color: #c9184a;
+    }
+
+    p {
+      color: #444;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #start {
+      background-color: #c9184a;
+      color: white;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #ffd6dc;
+      position: absolute;
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      font-size: 18px;
+      color: #c9184a;
+      font-weight: bold;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="music" loop>
+    <source src="estrella_fugaz.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="card">
+    <h1>Jeisson ❤️</h1>
+
+    <p>
+      Si pensabas que ya era cursi, esto es aun mas cursi,  
+      quiero que sepas que contigo todo brilla más y que haces
+      que todo se sienta mejor cuando me tocas, me miras, me besas, 
+      simplemente cuando eres tu✨
+    </p>
+
+    <button id="start">Toca aquí 💕</button>
+
+    <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+    <button id="yes">Sí 💖</button>
+    <button id="no">No 😅</button>
+
+    <div id="message">
+      💕 Gracias por decir que sí, te amo 💕
+    </div>
+  </div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const startButton = document.getElementById("start");
+    const music = document.getElementById("music");
+    const message = document.getElementById("message");
+    const card = document.getElementById("card");
+
+    startButton.addEventListener("click", () => {
+      music.play();
+      startButton.innerText = "🎶 Sonando...";
+    });
+
+    yesButton.addEventListener("click", () => {
+      message.style.display = "block";
+      music.play();
+    });
+
+    function moveNoButton() {
+      const cardRect = card.getBoundingClientRect();
+      const x = Math.random() * (cardRect.width - 80);
+      const y = Math.random() * (cardRect.height - 40);
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    }
+
+    // Huye con mouse
+    noButton.addEventListener("mouseover", moveNoButton);
+
+    // Huye en celular
+    noButton.addEventListener("touchstart", moveNoButton);
+
+    // Corazones
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 300);
+  </script>
+
+</body>
+</html>
